@@ -57,8 +57,8 @@ const HERO2={hp:450,speed:10.5,dmg:30,cd:.85,dodge:.35,dodgeCd:2,dash:8,time:.28
 
 // TURN-сервер Metered: нужен для игры из разных сетей
 const TURN=[
- {urls:'turn:global.relay.metered.ca:80',username:'ad1a936301e2825a8cbc1c66',credential:'TmL/tEawNo13F0On'},
- {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'ad1a936301e2825a8cbc1c66',credential:'TmL/tEawNo13F0On'},
- {urls:'turn:global.relay.metered.ca:443',username:'ad1a936301e2825a8cbc1c66',credential:'TmL/tEawNo13F0On'},
- {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'ad1a936301e2825a8cbc1c66',credential:'TmL/tEawNo13F0On'},
+ {urls:'turn:global.relay.metered.ca:80',username:'e578b884c64076b45c0685f1',credential:'AVfWccefjlxPPwpN'},
+ {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'e578b884c64076b45c0685f1',credential:'AVfWccefjlxPPwpN'},
+ {urls:'turn:global.relay.metered.ca:443',username:'e578b884c64076b45c0685f1',credential:'AVfWccefjlxPPwpN'},
+ {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'e578b884c64076b45c0685f1',credential:'AVfWccefjlxPPwpN'},
 ];

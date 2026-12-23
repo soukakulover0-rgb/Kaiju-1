@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kaiju Crush: воксельный снос</title>
+<meta name="claude:search" content="Аркадный 3D-экшен: гигантские роботы и кайдзю сносят воксельный город. Одиночный режим. Похож на Rampage и воксельные песочницы разрушений.">
+<style>
+:root{--fg:#eef3fa;--glass:rgba(255,255,255,.2)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1117;color:var(--fg);font:700 14px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(6px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 0 calc(10px + env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;text-shadow:0 1px 3px #000}
+.sc{background:rgba(0,0,0,.45);padding:6px 10px;border-radius:10px;min-width:96px}
+#tm{font-size:22px;text-align:center}
+#ctl{display:flex;gap:6px;justify-content:center;margin-top:4px;pointer-events:auto}
+.tb{background:rgba(0,0,0,.55);color:var(--fg);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px;font:inherit}
+.g{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
+.g button{width:62px;height:62px;border-radius:18px;border:2px solid #fff;background:rgba(0,0,0,.85);color:#fff;font:700 14px system-ui;box-shadow:0 0 0 2px #000,0 3px 8px rgba(0,0,0,.5);padding:0;touch-action:none}
+.g button:active{background:#555}
+.dp{grid-template-columns:repeat(3,56px);grid-template-areas:". u ." "l . r" ". d ."}
+.dp [data-k=u]{grid-area:u}.dp [data-k=l]{grid-area:l}.dp [data-k=r]{grid-area:r}.dp [data-k=d]{grid-area:d}
+.g.js{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:none;pointer-events:none}
+canvas{touch-action:none}
+.js .kn{position:absolute;left:37px;top:37px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none}
+#d0{left:calc(10px + env(safe-area-inset-left,0px))}#a0{right:calc(10px + env(safe-area-inset-right,0px))}
+#msg{position:fixed;inset:0;align-content:center;gap:8px;display:none;place-items:center;text-align:center;font-size:30px;background:rgba(0,0,0,.5);pointer-events:auto}
+#hud{z-index:3}
+#ovl{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:rgba(8,11,18,.82);overflow:auto}
+#ovl h2{margin:0 0 6px}#ovl button{min-width:230px;padding:12px;font-size:17px}#ovl button:disabled{opacity:.45}
+.g,.g button{-webkit-touch-callout:none}
+/* кнопки боя: компактный блок 2×3, «Удар» под большим пальцем */
+#a0{grid-template-columns:repeat(2,68px);grid-template-areas:". m" "p d" "s h";gap:8px}
+#a0 button{width:68px;height:68px}
+#mn{grid-area:m}#pb0{grid-area:p}#dg{grid-area:d}#ds{grid-area:s}#h0{grid-area:h;font-size:17px}
+#sk{position:absolute;right:calc(100% + 8px);top:0;display:none;gap:8px}
+@media (max-width:360px){.tb{padding:6px 7px}#ctl{gap:4px}}
+@media (orientation:landscape){#hud>div:nth-child(2){position:absolute;left:50%;top:calc(6px + env(safe-area-inset-top,0px));transform:translateX(-50%);white-space:nowrap}#s0{max-width:calc(50% - 140px)}}
+#foe{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(260px,70vw);display:none;z-index:2;text-align:center;text-shadow:0 1px 3px #000;pointer-events:none}
+#foe i{display:block;height:12px;margin-top:3px;background:rgba(0,0,0,.6);border:1px solid #fff;border-radius:7px;overflow:hidden}
+#foe b{display:block;height:100%;background:#ff4a3a;transition:width .15s}
+#cnt{position:fixed;left:0;right:0;top:36%;display:none;z-index:4;text-align:center;font-size:72px;text-shadow:0 3px 10px #000;pointer-events:none}
+</style></head><body>
+<div id="hud"><div class="sc" id="s0"></div><div><div id="tm"></div><div id="ctl"><button class="tb" id="bc">Камера</button><button class="tb" id="br">↻</button><button class="tb" id="bs" aria-label="Звук">🔊</button><button class="tb" id="bfs" aria-label="Весь экран">⛶</button><button class="tb" id="bp">⏸</button></div></div></div>
+<div class="g js" id="d0" data-p="0"><div class="kn"></div></div>
+<div class="g" id="a0"><button id="mn">Умения</button><button data-p="0" data-k="p" id="pb0">Парри</button><button data-p="0" data-k="o" id="dg">Уворот</button><button data-p="0" data-k="s" id="ds">Рывок</button><button data-p="0" data-k="h" id="h0">Удар</button><div id="sk"><button data-p="0" data-k="f" id="f0">Поле</button><button data-p="0" data-k="b" id="b0">Луч</button></div></div>
+<div id="foe"><span></span><i><b></b></i></div>
+<div id="cnt"></div>
+<div id="msg"></div>
+<div id="ovl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script>const VER=24; // номер версии игры</script>
+<script src="config.js?v=24"></script>
+<script src="sound.js?v=24"></script>
+<script src="city.js?v=24"></script>
+<script src="models.js?v=24"></script>
+<script src="mech.js?v=24"></script>
+<script src="shark.js?v=24"></script>
+<script src="player.js?v=24"></script>
+<script src="enemies.js?v=24"></script>
+<script src="skills.js?v=24"></script>
+<script src="net.js?v=24"></script>
+<script src="main.js?v=24"></script></body></html>

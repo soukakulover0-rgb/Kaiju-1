@@ -35,7 +35,7 @@ const TAIL={cd:1,dmg:28,r:3};
 const FIST={cd:8,charge:.8,range:20,extra:40,speed:34,back:42,r:1.6};
 
 // Робот: электрополе
-const FIELD={r:12,show:1,stun:2.5,cd:12};
+const FIELD={r:12,show:1,stun:1.5,cd:12};
 
 // Парирование
 const PAR={max:5,every:300,add:2,win:.35,cd:.7,warn:.3,slow:.45,score:50,ctr:1.5,dmg:50};

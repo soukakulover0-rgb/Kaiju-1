@@ -1,5 +1,5 @@
 // ==== АКУЛА-МОЛОТ «Молот» (боец №5) ====
-const SHARK={wind:.12,lunge:.22,rec:.25,speed:34,rad:2.4,dmg:5,turn:18,stop:.049,cd:.3,bend:1,run:10.5,dodge:.3,
+const SHARK={wind:.12,lunge:.22,rec:.25,speed:40,rad:2.4,dmg:5,turn:18,stop:.049,cd:.3,bend:1,run:10.5,dodge:.3,
  bite:{cd:3,wind:.14,dur:.32,dmg:35,r:2.2,hold:3,dps:5}}; // bend: сила изгиба корпуса, -1 = в другую сторону
 
 function mkShark(){const g=new T.Group(),body=new T.Group();g.add(body);const P={g,body,th:[],sh:[],ar:[],el:[],pw:[],fpw:[],st:[]};

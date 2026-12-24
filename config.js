@@ -17,7 +17,7 @@ const FIRE={drain:.2,min:.1,len:11,tick:.12};
 const METEOR={cd:8,up:24,speed:16,r:4.5,dmg:5,rage:3};
 
 // Бастион
-const MECH={hp:700,run:.80,
+const MECH={hp:700,run:.68,
  punch:{r:3.6,stop:.13,cd:.35},
  gun:{cd:5,n:30,gap:.06,dmg:5,len:40,speed:80},
  salvo:{cd:10,n:8,range:34,size:11,r:2.6,dmg:3,delay:.9,fly:1,gap:.09,arc:12},

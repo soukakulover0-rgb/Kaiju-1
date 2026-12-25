@@ -1,5 +1,5 @@
 // ---- Мех-ящер: босс коопа. Ходит и считает фазу хозяин, удары считает тот, кто бьёт ----
-const BOSS={at:.75,speed:3.2,u:1.5,dmg:60,step:1,cap:4,legLeft:.45,headLeft:.25,time:180,reward:3000,
+const BOSS={at:.05,speed:3.2,u:1.5,dmg:60,step:1,cap:4,legLeft:.45,headLeft:.25,time:180,reward:3000,
  crawl:.45,fireCd:7,charge:1.3,fire:2.2,fireW:4,fireDmg:40};
 const boss=(()=>{const V=[],add=(part,x,y,z,c)=>V.push({part,x,y,z,c,dead:false});
  const A=0xd5d8de,D=0x55595f,E=0xff2a2a;
